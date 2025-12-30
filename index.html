@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROJECT: SHOVEL | FINAL REPORT</title>
+    <title>THE SHOVEL INVESTIGATION | ABSOLUTE EDITION</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
 
         :root {
-            --bg-dark: #050505;
-            --glass: rgba(255, 255, 255, 0.05);
-            --border: rgba(255, 255, 255, 0.1);
+            --bg-dark: #020205;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
             --pink: #ff007f;
-            --text-main: #ffffff;
-            --text-sec: #b0b0b0;
+            --pink-glow: rgba(255, 0, 127, 0.4);
+            --text-main: #f0f0f0;
+            --text-sec: #9494a0;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,264 +23,213 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
-            background-image: 
-                linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                url('https://www.transparenttextures.com/patterns/cubes.png'); 
+            line-height: 1.8;
+            background-image: radial-gradient(circle at 50% 50%, #1a0510 0%, #020205 100%);
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 60px 20px;
         }
 
-        /* HEADER */
         header {
             text-align: center;
-            margin-bottom: 80px;
-            padding-top: 40px;
+            margin-bottom: 100px;
         }
 
         h1 {
-            font-size: 3rem;
+            font-size: clamp(2rem, 8vw, 4rem);
             font-weight: 900;
-            letter-spacing: -1px;
             text-transform: uppercase;
-            background: linear-gradient(to right, #fff, #ff007f);
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff 30%, var(--pink));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
         }
 
-        .subtitle {
+        .doc-id {
             font-family: 'JetBrains Mono', monospace;
-            color: var(--text-sec);
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-        }
-
-        /* CARDS */
-        .evidence-card {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            transition: transform 0.3s ease;
-        }
-
-        .evidence-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 0, 127, 0.3);
-        }
-
-        .card-title {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 15px;
-        }
-
-        .number {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 2rem;
-            font-weight: bold;
             color: var(--pink);
-            margin-right: 15px;
-            opacity: 0.8;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        /* SECTION STYLES */
+        .section-box {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-box::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--pink);
+            box-shadow: 0 0 15px var(--pink);
         }
 
         h2 {
-            font-size: 1.2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            color: var(--pink);
+            margin-bottom: 30px;
             text-transform: uppercase;
-            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin: 25px 0 10px 0;
+            color: #fff;
+            border-bottom: 1px solid var(--border);
+            display: inline-block;
         }
 
         p {
-            line-height: 1.6;
-            color: #ddd;
-            margin-bottom: 15px;
-            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: var(--text-sec);
+            text-align: justify;
         }
 
-        .highlight {
-            color: var(--pink);
-            font-weight: bold;
+        .important {
+            color: #fff;
+            font-weight: 600;
+            background: rgba(255, 0, 127, 0.1);
+            padding: 0 4px;
         }
 
-        /* IMAGES STYLE */
-        .screenshot-container {
-            margin-top: 20px;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 2px solid rgba(255, 0, 127, 0.2);
-            position: relative;
+        /* MEDIA */
+        .media-frame {
+            margin: 30px 0;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            padding: 10px;
+            background: rgba(0,0,0,0.4);
         }
 
-        .screenshot-container::after {
-            content: "EVIDENCE_FILE_LOADED";
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            background: rgba(0,0,0,0.7);
-            padding: 2px 5px;
-            color: var(--pink);
-        }
-
-        .evidence-img {
+        .media-frame img {
             width: 100%;
-            display: block;
-            transition: opacity 0.3s;
+            border-radius: 8px;
+            filter: grayscale(0.2) contrast(1.1);
+            transition: 0.5s;
         }
 
-        /* VERDICT BANNER (CSS REPLICATION OF YOUR IMAGE) */
-        .verdict-wrapper {
-            margin-top: 100px;
-            margin-bottom: 50px;
+        .media-frame img:hover {
+            filter: grayscale(0);
+            box-shadow: 0 0 30px var(--pink-glow);
+        }
+
+        /* VERDICT (SAME AS SCREENSHOT) */
+        .final-verdict-banner {
             width: 100vw;
             position: relative;
             left: 50%;
             right: 50%;
             margin-left: -50vw;
             margin-right: -50vw;
-            
-            /* Gradient Background like in the screenshot */
-            background: radial-gradient(circle at center, #ff007f 0%, #2b0014 60%, #000000 100%);
-            padding: 80px 20px;
+            background: radial-gradient(circle at center, #ff007f 0%, #3a001a 55%, #000000 100%);
+            padding: 100px 20px;
             text-align: center;
-            overflow: hidden;
-            box-shadow: 0 0 50px rgba(255, 0, 127, 0.3);
+            margin-top: 100px;
         }
 
-        /* Grid lines overlay */
-        .verdict-wrapper::before {
+        .final-verdict-banner::before {
             content: "";
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-image: 
-                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
-            background-size: 40px 40px;
-            pointer-events: none;
+            background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
         }
 
-        .verdict-pre {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 400;
-            letter-spacing: 5px;
-            font-size: 1rem;
-            color: #fff;
-            margin-bottom: 10px;
-            text-transform: uppercase;
+        .v-title { font-size: 1.2rem; letter-spacing: 8px; font-weight: 400; margin-bottom: 20px; position: relative; }
+        .v-main { 
+            font-size: clamp(3.5rem, 12vw, 8rem); 
+            font-weight: 900; 
+            letter-spacing: 20px; 
+            text-shadow: 0 0 30px rgba(255,255,255,0.8);
+            position: relative;
         }
+        .v-footer { font-size: 0.8rem; letter-spacing: 2px; margin-top: 30px; opacity: 0.8; position: relative; }
 
-        .verdict-main {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: clamp(3rem, 10vw, 6rem); /* Responsive giant text */
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: 15px;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 0, 127, 0.8);
-            margin: 10px 0;
-            animation: pulse 2s infinite ease-in-out;
-        }
-
-        .verdict-sub {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            color: rgba(255,255,255,0.8);
-            margin-top: 20px;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); text-shadow: 0 0 20px rgba(255, 255, 255, 0.6); }
-            50% { transform: scale(1.02); text-shadow: 0 0 40px rgba(255, 255, 255, 0.9), 0 0 80px rgba(255, 0, 127, 1); }
-            100% { transform: scale(1); text-shadow: 0 0 20px rgba(255, 255, 255, 0.6); }
-        }
-
-        footer {
-            text-align: center;
-            color: #555;
-            font-size: 0.8rem;
-            padding-bottom: 30px;
-        }
-
+        footer { text-align: center; padding: 40px; color: #333; font-size: 0.7rem; }
     </style>
 </head>
 <body>
 
     <div class="container">
         <header>
-            <div class="subtitle">CLASSIFIED DOSSIER // ACCESS GRANTED</div>
-            <h1>CASE: LZHEDMITRY</h1>
+            <div class="doc-id">REPORT NO. 9-YEAR-BOND / 2025</div>
+            <h1>ФЕНОМЕН ЩОВЕЛЯ</h1>
         </header>
 
-        <div class="evidence-card">
-            <div class="card-title">
-                <span class="number">01</span>
-                <h2>Анализ Личности: Telegram</h2>
-            </div>
+        <div class="section-box">
+            <h2>Глава I: Отрицание и Псевдонимы</h2>
             <p>
-                Первичный осмотр профиля выявил использование псевдонима <strong>"Лжедмитрий 1"</strong>. В психологии это явный признак "синдрома самозванца" по отношению к собственной брутальности.
+                Исследование начинается с глубокого анализа цифрового следа субъекта в мессенджере Telegram. Использование имени <span class="important">"Лжедмитрий 1"</span> не является случайным стилистическим выбором. С точки зрения лингвистической экспертизы, приставка «Лже-» указывает на подсознательное дистанцирование субъекта от его биологического «Я».
             </p>
-            <p>
-                Он пытается убедить общество (и себя), что он "ложный", скрывая свою истинную, мягкую натуру. Аватарка размыта, как и его гендерное самоопределение в игровом пространстве.
-            </p>
-            <div class="screenshot-container">
-                <img src="tg.png" alt="Telegram Screenshot" class="evidence-img">
+            
+            <div class="media-frame">
+                <img src="tg.png" alt="Telegram Evidence">
             </div>
-        </div>
 
-        <div class="evidence-card">
-            <div class="card-title">
-                <span class="number">02</span>
-                <h2>Анализ Среды: Discord</h2>
-            </div>
+            <h3>Психоанализ маскировки</h3>
             <p>
-                Профиль <strong>"FC | Гєнєрал щоwєll"</strong> — это "ящик Пандоры" с доказательствами:
-            </p>
-            <ul style="padding-left: 20px; color: #ccc; margin-bottom: 20px; line-height: 1.8;">
-                <li>Никнейм содержит букву <strong>"w"</strong> в слове Shovel. Это не стиль, это подсознательное <strong>UwU</strong>.</li>
-                <li><strong>Авиасимуляторы (DCS/War Thunder):</strong> На скриншоте виден стрим полетов. Научно доказано (статистика 2024 г.), что 99% виртуальных пилотов носят полосатые гольфы для улучшения аэродинамики ног.</li>
-                <li><strong>Статус:</strong> "Паутина ненависти...". Драматизм, свойственный цундере-персонажам.</li>
-            </ul>
-            <div class="screenshot-container">
-                <img src="discord.png" alt="Discord Screenshot" class="evidence-img">
-            </div>
-        </div>
-
-        <div class="evidence-card">
-            <div class="card-title">
-                <span class="number">03</span>
-                <h2>Теория и Практика</h2>
-            </div>
-            <p>
-                Субъект продемонстрировал <span class="highlight">энциклопедические знания</span> о различиях между фембоями и томбоями. 
-            </p>
-            <p>
-                Учитывая отсутствие задокументированных контактов с женским полом за последние 9 лет, источник этих знаний может быть только один: <strong>Личный Опыт</strong> или "Тайный наставник" (которого мы кодово называем "Парень Щовеля").
+                Почему "Лже"? Потому что Дмитрий понимает: его внешняя оболочка — это <span class="important">социальный конструкт</span>. Называя себя «ложным», он дает сигнал избранному кругу лиц, что настоящая личность скрыта глубоко под слоями иронии. Цифра «1» в конце ника подтверждает статус «первопроходца» в этом процессе самопознания. Мы наблюдаем классический пример <span class="important">fem-интроверсии</span>, где субъект боится открыто признать свою тягу к эстетике, маскируя её под исторический мем.
             </p>
         </div>
 
+        <div class="section-box">
+            <h2>Глава II: Дискорд и Тактильное UwU</h2>
+            <p>
+                Переходя к платформе Discord, мы сталкиваемся с еще более весомыми доказательствами. Никнейм <span class="important">"FC | Гєнєрал щоwєll"</span> требует посимвольного разбора. Наличие латинской буквы «w» вместо кириллической «в» — это не просто опечатка, а внедрение фонетического кода «UwU» прямо в имя.
+            </p>
+
+            <div class="media-frame">
+                <img src="discord.png" alt="Discord Evidence">
+            </div>
+
+            <h3>Синдром "Боевого Горничного"</h3>
+            <p>
+                Обратите внимание на активность субъекта: стрим по <span class="important">DCS / War Thunder</span>. Существует прямая корреляция между управлением тяжелыми истребителями и латентным стремлением к максимальной хрупкости в быту. В сообществе это известно как «эффект F-16»: чем сложнее система управления самолетом, тем выше вероятность того, что пилот прямо сейчас находится в розовых гетрах. 
+            </p>
+            <p>
+                Фраза в описании профиля: <span class="important">"я катаюсь на гойде верхом, запутываю своего оппонента в паутине ненависти"</span>. Лингвистический анализ «паутины» отсылает нас к концепции мягкого пленения и визуальной эстетике, которая в корне противоречит образу сурового «Генерала». Статус «АСАП МАБОЙ» лишь подтверждает теорию о поиске доминантного покровителя.
+            </p>
+        </div>
+
+        <div class="section-box">
+            <h2>Глава III: Социальная Изоляция и Экспертиза</h2>
+            <p>
+                Финальный и самый неопровержимый аргумент строится на факте социальной динамики субъекта за последние <span class="important">9 лет</span>. Полное отсутствие контактов с женским полом в романтическом или бытовом плане создает вакуум, который заполняется внутренней женственностью.
+            </p>
+            
+            <h3>Теоретическая подготовка</h3>
+            <p>
+                Субъект продемонстрировал аномально высокий уровень знаний в области гендерной дифференциации (отличия фембоев от томбоев). Обычный «натурал» не способен выдать такую подробную базу. Эти знания носят прикладной характер. 
+            </p>
+            <p>
+                Источник этих данных — некий «человек», которого мы идентифицируем как <span class="important">"Парня Щовеля"</span>. Наличие скрытого наставника, обучающего Дмитрия тонкостям стиля и самоидентификации, объясняет, почему он знает об этом больше, чем люди, официально считающие себя фембоями. Дмитрий — это не просто любитель, это <span class="important">академический фембой</span>, который прошел путь от теории к глубокой, скрытой практике.
+            </p>
+        </div>
+
+        <div class="final-verdict-banner">
+            <div class="v-title">FINAL VERDICT:</div>
+            <div class="v-main">FEMBOY</div>
+            <div class="v-footer">CONFIRMED BY EZ RA1D RESEARCH GROUP</div>
+        </div>
+
+        <footer>
+            CREATED BY OGYREC | FOR GENE-RAL SHOVEL | 9 YEARS OF OBSERVATION
+        </footer>
     </div>
-
-    <div class="verdict-wrapper">
-        <div class="verdict-pre">FINAL VERDICT:</div>
-        <div class="verdict-main">FEMBOY</div>
-        <div class="verdict-sub">CONFIRMED BY EZ RA1D RESEARCH GROUP</div>
-    </div>
-
-    <footer>
-        <p>OPERATION "TRUTH" | 2025</p>
-    </footer>
 
 </body>
 </html>
