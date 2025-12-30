@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT: SHOVEL | FINAL REPORT</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --pink: #ff007f;
+            --text-main: #ffffff;
+            --text-sec: #b0b0b0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                url('https://www.transparenttextures.com/patterns/cubes.png'); 
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding-top: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-sec);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* CARDS */
+        .evidence-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .evidence-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 0, 127, 0.3);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        .number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--pink);
+            margin-right: 15px;
+            opacity: 0.8;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            color: var(--pink);
+            font-weight: bold;
+        }
+
+        /* IMAGES STYLE */
+        .screenshot-container {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 0, 127, 0.2);
+            position: relative;
+        }
+
+        .screenshot-container::after {
+            content: "EVIDENCE_FILE_LOADED";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            background: rgba(0,0,0,0.7);
+            padding: 2px 5px;
+            color: var(--pink);
+        }
+
+        .evidence-img {
+            width: 100%;
+            display: block;
+            transition: opacity 0.3s;
+        }
+
+        /* VERDICT BANNER (CSS REPLICATION OF YOUR IMAGE) */
+        .verdict-wrapper {
+            margin-top: 100px;
+            margin-bottom: 50px;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            
+            /* Gradient Background like in the screenshot */
+            background: radial-gradient(circle at center, #ff007f 0%, #2b0014 60%, #000000 100%);
+            padding: 80px 20px;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255, 0, 127, 0.3);
+        }
+
+        /* Grid lines overlay */
+        .verdict-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .verdict-pre {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            letter-spacing: 5px;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .verdict-main {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3rem, 10vw, 6rem); /* Responsive giant text */
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 15px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 0, 127, 0.8);
+            margin: 10px 0;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .verdict-sub {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 20px rgba(255, 255, 255, 0.6); }
+            50% { transform: scale(1.02); text-shadow: 0 0 40px rgba(255, 255, 255, 0.9), 0 0 80px rgba(255, 0, 127, 1); }
+            100% { transform: scale(1); text-shadow: 0 0 20px rgba(255, 255, 255, 0.6); }
+        }
+
+        footer {
+            text-align: center;
+            color: #555;
+            font-size: 0.8rem;
+            padding-bottom: 30px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="subtitle">CLASSIFIED DOSSIER // ACCESS GRANTED</div>
+            <h1>CASE: LZHEDMITRY</h1>
+        </header>
+
+        <div class="evidence-card">
+            <div class="card-title">
+                <span class="number">01</span>
+                <h2>Анализ Личности: Telegram</h2>
+            </div>
+            <p>
+                Первичный осмотр профиля выявил использование псевдонима <strong>"Лжедмитрий 1"</strong>. В психологии это явный признак "синдрома самозванца" по отношению к собственной брутальности.
+            </p>
+            <p>
+                Он пытается убедить общество (и себя), что он "ложный", скрывая свою истинную, мягкую натуру. Аватарка размыта, как и его гендерное самоопределение в игровом пространстве.
+            </p>
+            <div class="screenshot-container">
+                <img src="tg.png" alt="Telegram Screenshot" class="evidence-img">
+            </div>
+        </div>
+
+        <div class="evidence-card">
+            <div class="card-title">
+                <span class="number">02</span>
+                <h2>Анализ Среды: Discord</h2>
+            </div>
+            <p>
+                Профиль <strong>"FC | Гєнєрал щоwєll"</strong> — это "ящик Пандоры" с доказательствами:
+            </p>
+            <ul style="padding-left: 20px; color: #ccc; margin-bottom: 20px; line-height: 1.8;">
+                <li>Никнейм содержит букву <strong>"w"</strong> в слове Shovel. Это не стиль, это подсознательное <strong>UwU</strong>.</li>
+                <li><strong>Авиасимуляторы (DCS/War Thunder):</strong> На скриншоте виден стрим полетов. Научно доказано (статистика 2024 г.), что 99% виртуальных пилотов носят полосатые гольфы для улучшения аэродинамики ног.</li>
+                <li><strong>Статус:</strong> "Паутина ненависти...". Драматизм, свойственный цундере-персонажам.</li>
+            </ul>
+            <div class="screenshot-container">
+                <img src="discord.png" alt="Discord Screenshot" class="evidence-img">
+            </div>
+        </div>
+
+        <div class="evidence-card">
+            <div class="card-title">
+                <span class="number">03</span>
+                <h2>Теория и Практика</h2>
+            </div>
+            <p>
+                Субъект продемонстрировал <span class="highlight">энциклопедические знания</span> о различиях между фембоями и томбоями. 
+            </p>
+            <p>
+                Учитывая отсутствие задокументированных контактов с женским полом за последние 9 лет, источник этих знаний может быть только один: <strong>Личный Опыт</strong> или "Тайный наставник" (которого мы кодово называем "Парень Щовеля").
+            </p>
+        </div>
+
+    </div>
+
+    <div class="verdict-wrapper">
+        <div class="verdict-pre">FINAL VERDICT:</div>
+        <div class="verdict-main">FEMBOY</div>
+        <div class="verdict-sub">CONFIRMED BY EZ RA1D RESEARCH GROUP</div>
+    </div>
+
+    <footer>
+        <p>OPERATION "TRUTH" | 2025</p>
+    </footer>
+
+</body>
+</html>
